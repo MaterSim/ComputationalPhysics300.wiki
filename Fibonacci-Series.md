@@ -1,7 +1,5 @@
-Welcome to the 2017-cmp wiki!
+a function to compute Fibonacci series
 
-
-#Write a function here to compute fibonacci number
 def Fibonacci(N):
     '''
     This program is to calculate fibonacci number
