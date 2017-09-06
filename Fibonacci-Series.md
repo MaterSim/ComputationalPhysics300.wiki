@@ -1,10 +1,11 @@
-a function to compute Fibonacci series
+# a function to compute Fibonacci series
 
+```python
 def Fibonacci(N):
     '''
-    This program is to calculate fibonacci number
-    Input: N (must be a positive integer number) 
-    output: the Fibonacci series
+    This program is to calculate Fibonacci number`
+    Input: N (must be a positive integer number) `
+    output: the Fibonacci series`
     '''
 
     Fib_series = []
@@ -22,3 +23,4 @@ print(Fibonacci(2))
 print(Fibonacci(3))
 print(Fibonacci(4))
 print(Fibonacci(1000))
+```
