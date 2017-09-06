@@ -1,4 +1,4 @@
-# a function to compute Fibonacci series
+# a function to compute Fibonacci series from QZ
 
 ```python
 def Fibonacci(N):
