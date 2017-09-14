@@ -63,3 +63,4 @@ plt.gray()
 plt.show()
 #plt.savefig('mandelbrot.pdf',format='pdf')
 ```
+
