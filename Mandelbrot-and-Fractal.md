@@ -63,4 +63,4 @@ plt.gray()
 plt.show()
 #plt.savefig('mandelbrot.pdf',format='pdf')
 ```
-
+![Mandelbrot set](https://github.com/qzhu2017/2017-cmp/blob/master/img/mandelbrot_set.png)
