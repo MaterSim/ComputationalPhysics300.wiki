@@ -20,3 +20,46 @@ In order to use this definition one would, in principle, have to iterate infinit
 
 Write a program to make an image of the Mandelbrot set by performing the iteration for all values of $c = x + iy$ on an $N \times N$ grid spanning the region where −2 ≤ x ≤ 2 and −2 ≤ y ≤ 2. Make a density plot in which grid points inside the Mandelbrot set are colored black and those outside are colored white.
 Hint: You will probably find it useful to start off with quite a coarse grid, i.e., with a small value (perhaps $N$ = 100) —so that your program runs quickly while you are testing it. Once you are sure it is working correctly, increase the value of N to produce a final high-quality image of the shape of the set.
+
+```python
+import matplotlib.pyplot as plt
+from numpy import linspace,absolute
+
+
+a1,b1,points1 = -2,0.5,100  # Side of x
+a2,b2,points2 = -1,1,100    # Side of y
+N_iter = 50                  # the maximum number of iterations
+
+
+x_set = linspace(a1,b1,points1)
+y_set = linspace(a2,b2,points2)
+
+
+# Make an array to store the grids
+mandset = zeros([points1,points2],float)
+
+# Calculate the values in the array
+for i in range(len(y_set)): 
+    for j in range(len(x_set)):
+        
+        #initial conditions
+        z = 0        
+        c = x_set[j] + y_set[i]*1j       
+        inset = True
+
+        #we need to iterate it to see if the point satisfies the condition
+        for k in range(N_iter):
+            z = z**2+c
+            #print('values:  ', k,z,c)
+            if absolute(z)>2:
+                inset = False
+                break
+        if inset:
+            mandset[i,j] = 1
+            
+# Make the plot
+plt.imshow(mandset,origin="lower",extent=[a1,b1,a2,b2])
+plt.gray()
+plt.show()
+#plt.savefig('mandelbrot.pdf',format='pdf')
+```
