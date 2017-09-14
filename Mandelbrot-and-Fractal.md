@@ -23,18 +23,13 @@ Write a program to make an image of the Mandelbrot set by performing the iterati
 Hint: You will probably find it useful to start off with quite a coarse grid, i.e., with a small value (perhaps _N_ = 100) —so that your program runs quickly while you are testing it. Once you are sure it is working correctly, increase the value of N to produce a final high-quality image of the shape of the set.
 
 ```python
-import matplotlib.pyplot as plt
-from numpy import linspace,absolute
 
-
-a1,b1,points1 = -2,0.5,100  # Side of x
-a2,b2,points2 = -1,1,100    # Side of y
+a1,b1,points1 = -2,0.5,300  # Side of x
+a2,b2,points2 = -1,1,300    # Side of y
 N_iter = 50                 # the maximum number of iterations
-
 
 x_set = linspace(a1,b1,points1)
 y_set = linspace(a2,b2,points2)
-
 
 # Make an array to store the grids
 mandset = zeros([points1,points2],float)
@@ -53,14 +48,13 @@ for i in range(len(y_set)):
             z = z**2+c
             #print('values:  ', k,z,c)
             if absolute(z)>2:
+                mandset[i,j]=k
                 inset = False
                 break
-        if inset:
-            mandset[i,j] = 1
             
 # Make the plot
-plt.imshow(mandset,origin="lower",extent=[a1,b1,a2,b2])
-plt.gray()
+plt.imshow(mandset,origin="lower",extent=[a1,b1,a2,b2],cmap="hot")
+#plt.gray()
 plt.show()
 #plt.savefig('mandelbrot.pdf',format='pdf')
 ```
