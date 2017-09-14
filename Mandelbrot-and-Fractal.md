@@ -28,7 +28,7 @@ from numpy import linspace,absolute
 
 a1,b1,points1 = -2,0.5,100  # Side of x
 a2,b2,points2 = -1,1,100    # Side of y
-N_iter = 50                  # the maximum number of iterations
+N_iter = 50                 # the maximum number of iterations
 
 
 x_set = linspace(a1,b1,points1)
