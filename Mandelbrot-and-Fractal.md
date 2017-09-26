@@ -20,9 +20,20 @@ In order to use this definition one would, in principle, have to iterate infinit
 ## Task
 
 Write a program to make an image of the Mandelbrot set by performing the iteration for all values of _c = x + iy_ on an _N x N_ grid spanning the region where −2 ≤ x ≤ 2 and −2 ≤ y ≤ 2. Make a density plot in which grid points inside the Mandelbrot set are colored black and those outside are colored white.
-Hint: You will probably find it useful to start off with quite a coarse grid, i.e., with a small value (perhaps _N_ = 100) —so that your program runs quickly while you are testing it. Once you are sure it is working correctly, increase the value of N to produce a final high-quality image of the shape of the set.
+
+### Hint 
+You will probably find it useful to start off with quite a coarse grid, i.e., with a small value (perhaps _N_ = 100) —so that your program runs quickly while you are testing it. Once you are sure it is working correctly, increase the value of N to produce a final high-quality image of the shape of the set.
+
+## Code 1: Straight implementation
+The simplest way is to write it directly, we just need to create an two dimensional array to go over the given space,
+and perform an iteration over z=0 via 
+*z' = z<sup>2</sup> + c*.
+If the magnitude of $z$ exceeds 2, we will break the iteration.
 
 ```python
+from numpy import linspace, zeros, absolute
+from matplotlib import pyplot as plt
+
 
 a1,b1,points1 = -2,0.5,300  # Side of x
 a2,b2,points2 = -1,1,300    # Side of y
@@ -59,3 +70,59 @@ plt.show()
 #plt.savefig('mandelbrot.pdf',format='pdf')
 ```
 ![Mandelbrot set](https://github.com/qzhu2017/2017-cmp/blob/master/img/mandelbrot_set.png)
+
+## Code 2: Speed up by vectorization.
+The above code is very straight forward to implement. However, it won't be very efficient if you have many points to
+calculate. Suppose you have $N$ points to calculate with the maximum iteration of 100 times, you will need to run
+$N$ * 100 times. A beauty of the Mandelbrot set lies in that you can find a lot of details if you zoom in to a 
+particular region. A high resolution is required in this case. As the high level language, python is not really efficient to deal with large loops. So a better way is to vectorize the code with the help of numpy. Below is an example from
+Joshua Adams in my class. The original code could be found in his [wiki page](https://github.com/joshadamsPHYS300/2017-cmp/wiki/Mandelbrot-Set-Python-Code-with-numpy-and-matplotlib).
+ 
+```python
+import numpy as np
+from matplotlib import colors, pyplot
+import time it
+
+xmin, xmax, xn = -2.0, +2.0, 1000
+ymin, ymax, yn = -2.0, +2.0, 1000
+maxN = 200
+horizon = 2
+def mandelbrot_set(xmin, xmax, ymin, ymax, xn, yn, maxN, horizon=2.0):
+X = np.linspace(xmin, xmax, xn, dtype=np.float32)
+Y = np.linspace(ymin, ymax, yn, dtype=np.float32)
+C = X + Y[:, None]*1j
+N = np.zeros(C.shape, dtype=int)
+Z = np.zeros(C.shape, np.complex64)
+for n in range(maxN):
+    I = np.less(abs(Z), horizon)
+    N[I] = n
+    Z[I] = Z[I]**2 + C[I]
+N[N == maxN-1] = 0
+return Z, N
+
+if __name__ == '__main__':
+start = timeit.default_timer()
+log_horizon = np.log(np.log(horizon))/np.log(2)
+Z, N = mandelbrot_set(xmin, xmax, ymin, ymax, xn, yn, maxN, horizon)
+
+with np.errstate(invalid='ignore'):
+    M = np.nan_to_num(N + 1 - np.log(np.log(abs(Z)))/np.log(2) + log_horizon)
+
+dpi = 150
+width = 10
+height = 10
+fig = plt.figure(figsize=(width, height), dpi=dpi)
+ax = fig.add_axes([0.0, 0.0, 1.0, 1.0], frameon=False, aspect=1)
+
+light = colors.LightSource(azdeg=90, altdeg=90)
+M = light.shade(M, cmap=plt.cm.hot, vert_exag=1.5,
+                norm=colors.PowerNorm(.2))
+plt.imshow(M, extent=[xmin, xmax, ymin, ymax])
+ax.set_xticks([])
+ax.set_yticks([])
+
+plt.show()
+stop = timeit.default_timer()
+print(stop - start)
+```
+
