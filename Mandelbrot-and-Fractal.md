@@ -122,6 +122,7 @@ plt.show()
 stop = timeit.default_timer()       #time_end
 print('Time elapsed:  ', stop - start, 'seconds')
 ```
+![Mandelbrot set](https://github.com/qzhu2017/2017-cmp/blob/master/img/mandelbrot_set_large.png)
 
 In this code, note that we increased the number of points to 1000 * 1000 and show the plot with larger size.
 Obviously, it makes the plot much more attractive. To make sure the code is sufficiently fast, we also used
