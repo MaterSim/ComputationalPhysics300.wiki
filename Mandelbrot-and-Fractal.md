@@ -135,8 +135,8 @@ Time elapsed:   17.8881178519008 seconds
 
 ## Code 3: Speed up by vectorization.
 The above code is very straight forward to implement. However, it won't be very efficient if you have many points to
-calculate. Suppose you have $N*N$ points to calculate with the maximum iteration of 100 times, you will need to run
-$N*N$ * 100 times. This is basically a 3-for-loop structure.
+calculate. Suppose you have _N*N_ points to calculate with the maximum iteration of 100 times, you will need to run
+_N*N_ * 100 times. This is basically a 3-for-loop structure.
 
 As the high level language, python is not really efficient to deal with large loops. So a better way is to vectorize the code with the help of numpy. Below is an example from
 Joshua Adams in my class. The original code could be found in his [wiki page](https://github.com/joshadamsPHYS300/2017-cmp/wiki/Mandelbrot-Set-Python-Code-with-numpy-and-matplotlib). He managed to use only 1-for-loop to get the code run.
