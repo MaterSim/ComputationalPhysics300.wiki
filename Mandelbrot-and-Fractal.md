@@ -71,12 +71,75 @@ plt.show()
 ```
 ![Mandelbrot set](https://github.com/qzhu2017/2017-cmp/blob/master/img/mandelbrot_set.png)
 
-## Code 2: Speed up by vectorization.
+## Code 2: Polish the plot
+A beauty of the Mandelbrot set lies in that you can find a lot of details if you zoom in to a 
+particular region. A high resolution is required in this case. We will also need to make the plot larger in order
+to see more details.
+
+```python
+from numpy import linspace, zeros, absolute
+from matplotlib import pyplot as plt
+import timeit            #check the total time spent
+
+start = timeit.default_timer()    #time_start
+
+a1,b1,points1 = -2,2,1000  # Side of x
+a2,b2,points2 = -2,2,1000  # Side of y
+N_iter = 50              # the maximum number of iterations
+
+x_set = linspace(a1,b1,points1)
+y_set = linspace(a2,b2,points2)
+
+# Make an array to store the grids
+mandset = zeros([points1,points2],float)
+
+# Calculate the values in the array
+for i in range(len(y_set)): 
+    for j in range(len(x_set)):
+        
+        #initial conditions
+        z = 0        
+        c = x_set[j] + y_set[i]*1j       
+        inset = True
+
+        #we need to iterate it to see if the point satisfies the condition
+        for k in range(N_iter):
+            z = z**2+c
+            #print('values:  ', k,z,c)
+            if absolute(z)>2:
+                mandset[i,j]=k
+                inset = False
+                break
+            
+
+# Make the plot
+fig = plt.figure(figsize=(10, 10), dpi=150)                  # make the plot larger
+ax = fig.add_axes([0.0, 0.0, 1.0, 1.0], frameon=False, aspect=1)
+plt.imshow(mandset,origin="lower",extent=[a1,b1,a2,b2],cmap="hot")
+#plt.gray()
+plt.show()
+#plt.savefig('mandelbrot.pdf',format='pdf')
+stop = timeit.default_timer()       #time_end
+print('Time elapsed:  ', stop - start, 'seconds')
+```
+
+In this code, note that we increased the number of points to 1000 * 1000 and show the plot with larger size.
+Obviously, it makes the plot much more attractive. To make sure the code is sufficiently fast, we also used
+the timeit function to track the total run time spent for the calculation.
+
+For this simple run, it returns:
+```
+Time elapsed:   17.8881178519008 seconds
+```
+
+## Code 3: Speed up by vectorization.
 The above code is very straight forward to implement. However, it won't be very efficient if you have many points to
-calculate. Suppose you have $N$ points to calculate with the maximum iteration of 100 times, you will need to run
-$N$ * 100 times. A beauty of the Mandelbrot set lies in that you can find a lot of details if you zoom in to a 
-particular region. A high resolution is required in this case. As the high level language, python is not really efficient to deal with large loops. So a better way is to vectorize the code with the help of numpy. Below is an example from
-Joshua Adams in my class. The original code could be found in his [wiki page](https://github.com/joshadamsPHYS300/2017-cmp/wiki/Mandelbrot-Set-Python-Code-with-numpy-and-matplotlib).
+calculate. Suppose you have $N*N$ points to calculate with the maximum iteration of 100 times, you will need to run
+$N*N$ * 100 times. This is basically a 3-for-loop structure.
+
+As the high level language, python is not really efficient to deal with large loops. So a better way is to vectorize the code with the help of numpy. Below is an example from
+Joshua Adams in my class. The original code could be found in his [wiki page](https://github.com/joshadamsPHYS300/2017-cmp/wiki/Mandelbrot-Set-Python-Code-with-numpy-and-matplotlib). He managed to use only 1-for-loop to get the code run.
+Thanks to the vectorization, it only took a couple of seconds to get a 1000*1000 resolution.
  
 ```python
 import numpy as np
