@@ -139,8 +139,7 @@ calculate. Suppose you have _N*N_ points to calculate with the maximum iteration
 _N*N_ * 100 times. This is basically a 3-for-loop structure.
 
 As the high level language, python is not really efficient to deal with large loops. So a better way is to vectorize the code with the help of numpy. Below is an example from
-Joshua Adams in my class. The original code could be found in his [wiki page](https://github.com/joshadamsPHYS300/2017-cmp/wiki/Mandelbrot-Set-Python-Code-with-numpy-and-matplotlib). He managed to use only 1-for-loop to get the code run.
-Thanks to the vectorization, it only took a couple of seconds to get a 1000*1000 resolution.
+Joshua Adams in my class. The original code could be found in his [wiki page](https://github.com/joshadamsPHYS300/2017-cmp/wiki/Mandelbrot-Set-Python-Code-with-numpy-and-matplotlib). 
  
 ```python
 import numpy as np
@@ -190,4 +189,12 @@ with np.errstate(invalid='ignore'):
     stop = timeit.default_timer()
     print('Time elapsed:  ', stop - start, 'seconds')
 ```
+![Mandelbrot set](https://github.com/qzhu2017/2017-cmp/blob/master/img/mandelbrot_set_fast.png)
+
+He managed to use only 1-for-loop to get the code run.
+For this simple run, it returns:
+```
+Time elapsed:   2.532438270698094 seconds
+```
+Thanks to the vectorization, it only took a couple of seconds to get a 1000*1000 resolution. Well done!
 
