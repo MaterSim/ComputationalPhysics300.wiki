@@ -112,3 +112,6 @@ while good_qA is False:
     plt.show()
 ```
 ![](https://raw.githubusercontent.com/joshadamsPHYS300/2017-cmp/master/img/Screenshot%20(8).png)
+
+## Acknowledgement
+The original wiki page was created by [J. Adams](https://github.com/joshadamsPHYS300/2017-cmp/wiki/Interacting-Einstein-Solids) in my class
