@@ -198,3 +198,46 @@ Time elapsed:   2.532438270698094 seconds
 ```
 Thanks to the vectorization, it only took a couple of seconds to get a 1000*1000 resolution. Well done!
 
+## Code 4, Speed up by Numba
+```
+from numba import jit
+import numpy as np
+import matplotlib.pyplot as plt
+import time
+%matplotlib inline
+
+@jit
+def mandelbrot(RE ,IM, MaxIter):
+    c = complex(RE, IM)
+    z = 0.0j
+    
+    for i in range(MaxIter):
+        z = z*z + c
+        if ((z.real**2 + z.imag**2) >= 4):
+            return i
+    return MaxIter
+
+@jit
+def plotTheBrot():
+    columns = 2000
+    rows = 2000
+
+    results = np.zeros([rows , columns])
+    for row, RE in enumerate(np.linspace(-2 , 1, rows)):
+        for col, IM in  enumerate(np.linspace(-1, 1, columns)):
+            results[row , col] = mandelbrot(RE, IM, 1000)
+        
+
+
+    plt.figure(dpi = 100)
+    plt.imshow(results.T, cmap='binary', interpolation= 'bilinear', extent=[-2,1,-1,1])
+    plt.xlabel('RE')
+    plt.ylabel('IM')
+
+%timeit(plotTheBrot())
+
+4.21 s ± 58.5 ms per loop (mean ± std. dev. of 7 runs, 1 loop each)
+
+```
+
+![Mandelbrot set](https://github.com/qzhu2017/2017-cmp/blob/master/img/mandelbrot_set_fast.png)
