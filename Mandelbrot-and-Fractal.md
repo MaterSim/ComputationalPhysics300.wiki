@@ -199,7 +199,7 @@ Time elapsed:   2.532438270698094 seconds
 Thanks to the vectorization, it only took a couple of seconds to get a 1000*1000 resolution. Well done!
 
 ## Code 4, Speed up by Numba
-```
+```python
 from numba import jit
 import numpy as np
 import matplotlib.pyplot as plt
@@ -240,4 +240,4 @@ def plotTheBrot():
 
 ```
 
-![Mandelbrot set](https://github.com/qzhu2017/2017-cmp/blob/master/img/mandelbrot_set_fast.png)
+![Mandelbrot set](https://github.com/qzhu2017/2017-cmp/blob/master/img/mandelbrot_set_numba.png)
