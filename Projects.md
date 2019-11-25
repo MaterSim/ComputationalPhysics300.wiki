@@ -43,6 +43,7 @@ Write a wiki page to explain how to compute the X-ray diffraction and write a co
 Introduce the modern approach to generate the random numbers on computer.
 
 ## Project 8, Local optimization
+[Lec15](https://github.com/qzhu2017/ComputationalPhysics300/blob/master/Lec_15_optimization1.ipynb)
 Introduce the ideas of at Least two optimization methods from the following
 - Gradient Descent
 - Conjugate Gradient
@@ -72,7 +73,6 @@ By choosing one of the following methods:
 - Gaussian Process
 
 Compare the results with sklearn.
-
 
 
 
