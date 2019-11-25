@@ -62,6 +62,7 @@ Introduce the basin hopping algorithm and apply the code to do the following
 - Speed up the code based on vectorization, numba, explicit gradient functions
 
 ## Project 10, Machine Learning
+[Lec24](https://github.com/qzhu2017/ComputationalPhysics300/blob/master/Lec_24_ML4.ipynb)
 Write a code based on numpy to solve either the classification or regression problem for one of the datasets.
 - classification
 - regression
@@ -73,6 +74,5 @@ By choosing one of the following methods:
 - Gaussian Process
 
 Compare the results with sklearn.
-
 
 
