@@ -232,7 +232,7 @@ def plotTheBrot():
     plt.xlabel('RE')
     plt.ylabel('IM')
 
-%timeit(plotTheBrot())
+%timeit plotTheBrot()
 
 4.21 s ± 58.5 ms per loop (mean ± std. dev. of 7 runs, 1 loop each)
 
