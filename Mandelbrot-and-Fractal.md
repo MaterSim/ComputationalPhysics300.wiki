@@ -52,7 +52,6 @@ for i in range(len(y_set)):
         #initial conditions
         z = 0        
         c = x_set[j] + y_set[i]*1j       
-        inset = True
 
         #we need to iterate it to see if the point satisfies the condition
         for k in range(N_iter):
@@ -60,7 +59,6 @@ for i in range(len(y_set)):
             #print('values:  ', k,z,c)
             if absolute(z)>2:
                 mandset[i,j]=k
-                inset = False
                 break
             
 # Make the plot
@@ -100,7 +98,6 @@ for i in range(len(y_set)):
         #initial conditions
         z = 0        
         c = x_set[j] + y_set[i]*1j       
-        inset = True
 
         #we need to iterate it to see if the point satisfies the condition
         for k in range(N_iter):
@@ -108,7 +105,6 @@ for i in range(len(y_set)):
             #print('values:  ', k,z,c)
             if absolute(z)>2:
                 mandset[i,j]=k
-                inset = False
                 break
             
 
@@ -203,8 +199,10 @@ Thanks to the vectorization, it only took a couple of seconds to get a 1000*1000
 from numba import jit
 import numpy as np
 import matplotlib.pyplot as plt
-import time
-%matplotlib inline
+
+#to suppress some numba warnings
+import warnings
+warnings.filterwarnings("ignore")
 
 @jit
 def mandelbrot(RE ,IM, MaxIter):
